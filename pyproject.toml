@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jiglink"
+description = "The Jiglink API from Python: deep links that survive the install. One class, nothing beyond the standard library."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Eventee s.r.o." }]
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://jiglink.com"
+
+[tool.setuptools]
+packages = ["jiglink"]
+
+[tool.setuptools.package-data]
+jiglink = ["py.typed"]
+
+[tool.setuptools.dynamic]
+version = { attr = "jiglink._client.VERSION" }
