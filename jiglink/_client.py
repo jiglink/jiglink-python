@@ -7,7 +7,7 @@ from typing import Any, Dict, Optional, Union
 
 from ._base import BaseClient, FileInput
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 
 class Client(BaseClient):
@@ -2735,11 +2735,11 @@ class Client(BaseClient):
     ) -> Dict[str, Any]:
         """Set the organization's monthly cap and alerts
 
-        The cap and the alert amounts, in US cents before tax; what is not named stays. When the month's clicks cost as
-        much as the cap, live links take people to the store or the fallback address until the month ends, without
-        Bridge pages, deferred matching or analytics, and the month's clicks are never billed above it; redirects keep
-        working. Each alert amount mails the owners and the billing role once a month, and the webhooks `usage.alert`
-        and `usage.capped` tell the live environments' endpoints. A person needs to be an owner or have the billing role
+        The cap and the alert amounts, in US cents before tax; what is not named stays. When one more click would cost
+        more than the cap, live links take people to the store or the fallback address until the month ends, without
+        Bridge pages, deferred matching or analytics, and the clicks past it are not billed; redirects keep working.
+        Each alert amount mails the owners and the billing role once a month, and the webhooks `usage.alert` and
+        `usage.capped` tell the live environments' endpoints. A person needs to be an owner or have the billing role
         (`403 billing.role`).
 
         PATCH /v1/billing; needs the scope `billing`, an organization's key.

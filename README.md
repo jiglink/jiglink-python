@@ -1,7 +1,11 @@
 # jiglink
 
-The Jiglink API from Python: one class, `jiglink.Client`, with a method for each operation of `/v1`, and the helpers
-for a webhook's signature, a signed link and a file import. Python 3.9 or newer; nothing beyond the standard library.
+Jiglink is a deep linking service for iOS and Android apps: one link opens the right screen of your app, also when the app has to be installed first (deferred deep linking). This is the client of its API for a backend in Python.
+
+**What you need:** a free project at [jiglink.com](https://jiglink.com/login). Test links work without a card for a project's first 200 clicks. Live links need a card on file, also in a month that costs $0: a month of up to 25,000 clicks costs $0, one of up to 300,000 costs $9 ([prices](https://jiglink.com/pricing)).
+
+One class, `jiglink.Client`, with a method for each operation of `/v1`, and the helpers for a webhook's signature, a signed
+link and a file import. Python 3.9 or newer; nothing beyond the standard library.
 
 ```sh
 pip install jiglink
@@ -13,7 +17,9 @@ from jiglink import Client, JiglinkError
 
 jiglink = Client(os.environ["JIGLINK_API_KEY"])  # jig_sk_test_… while you build
 
-link = jiglink.create_link({"data": {"event": "42"}})
+# The link opens this place in your app, also after an install.
+link = jiglink.create_link({"data": {"$deeplink_path": "/event/42"}})
+print(link["url"])
 
 for one in jiglink.paginate("list_links", query={"limit": 100}):
     print(one["url"])
@@ -78,3 +84,11 @@ print(outcome["job"]["state"], outcome["result"])
 ```
 
 The client's version (`jiglink.VERSION`) is the version of the API's document it was written from.
+
+## More
+
+- [Start here](https://jiglink.com/developers/start-here): a key and the first link. [The guide to the clients](https://jiglink.com/developers/clients).
+- [The reference](https://jiglink.com/developers/reference): every call, its fields and its errors. [Prices](https://jiglink.com/pricing).
+- The app's side, which opens the links: the SDKs for [iOS](https://jiglink.com/developers/sdk-ios), [Android](https://jiglink.com/developers/sdk-android), [Flutter](https://jiglink.com/developers/sdk-flutter) and [React Native](https://jiglink.com/developers/sdk-react-native).
+- [The source](https://github.com/jiglink/jiglink-python), under the MIT license. It is developed elsewhere and copied there at each release.
+- Questions and bugs: hello@jiglink.com.
